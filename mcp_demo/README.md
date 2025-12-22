@@ -44,6 +44,13 @@ NODE
 ```
 You should see an array with a single `{ mimeType, data }` entry (base64 PNG).
 
+## 🔗 How it all fits together (high level)
+- CLI app (`adk_puppy_agent/src/app.ts`) asks the agent to fetch puppies and passes the user prompt + Gemini key.
+- Agent (`src/agent.ts`) uses a function-declaration tool to pick an image count; if the count > 1, the tool layer will seek human approval.
+- Tool client (`src/mcpTool.ts`) spawns the MCP image server via stdio, calls `get_puppy_image` N times, enforces the approval rule, and returns base64 PNG blocks.
+- MCP server (`image_mcp_server/src/server.ts`) exposes `get_puppy_image`, which returns an embedded puppy PNG.
+- Data flow: App ➜ Agent (Gemini) ➜ Tool client ➜ MCP server ➜ images ➜ back to Agent ➜ App prints results.
+
 ## ⚙️ Notes & Tips
 - The MCP server path is resolved relative to the tool, so you can run the app from any working directory.
 - If you hit a 404 model error, set `GOOGLE_MODEL` to a model your key supports (e.g., `gemini-1.0-pro` or `gemini-pro`).
