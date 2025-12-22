@@ -1,0 +1,21 @@
+{
+  "name": "adk-puppy-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Google ADK-style agent + tool that calls the puppy MCP server and renders images.",
+  "scripts": {
+    "start": "node --loader ts-node/esm src/app.ts",
+    "agent": "node --loader ts-node/esm src/agent.ts",
+    "tool": "node --loader ts-node/esm src/mcpTool.ts"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "@modelcontextprotocol/sdk": "^1.25.1",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.0"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "image-mcp-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Simple MCP server (ADK/Node) that serves a static puppy image.",
+  "scripts": {
+    "start": "node --loader ts-node/esm src/server.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.1"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.0"
+  }
+}
